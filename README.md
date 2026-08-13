@@ -104,12 +104,3 @@ Draw a digit on the canvas with the mouse and click **Guess number**. The predic
 └── requiriments.txt       # Python dependency list
 ```
 
-## Notes
-
-- The current training script uses only the MNIST training set and does not run an evaluation on the test set.
-- The Pygame canvas uses binary black-and-white pixels, while the model was trained on grayscale MNIST images. This is sufficient for experimentation but may affect predictions for some drawing styles.
-- The saved model must be present in `saved_models/` before running `game.py`.
-
-## License
-
-No license has been specified for this project yet.
