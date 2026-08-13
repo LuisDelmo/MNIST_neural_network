@@ -1,4 +1,10 @@
-__pycache__
-pycache
-.venv
-data
+.venv/
+__pycache__/
+*.pyc
+.env
+
+*.h5
+
+data/
+
+.gitignore

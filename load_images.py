@@ -24,7 +24,6 @@ class Read_images:
 
         with open(self.label_path,'rb') as file:
             magic = int.from_bytes(file.read(4),'big')
-            print(magic)
             if magic == 2049:
                 label_shape = int.from_bytes(file.read(4),'big')
                 label_data = file.read()
@@ -32,5 +31,11 @@ class Read_images:
                 self.y_train = labels
 
     def get_train_data(self):
-        return self.X_train,self.y_train
+
+        normalizedX = self.X_train / 255
+
+
+
+        return normalizedX,self.y_train
+
 

@@ -1,6 +1,6 @@
 import pygame
 import numpy as np
-from model import del_model,interpret
+from model import load_model,interpret
 
 
 
@@ -55,6 +55,8 @@ guess = False
 
 font_coord,guess_text,font_rect = create_button()
 
+del_model = load_model('kokusen')
+
 while running:
     
     for event in pygame.event.get():
@@ -78,7 +80,7 @@ while running:
                 for col in range(28):
                     ts_rect = pixels_canvas[row,col]
                     if ts_rect.collidepoint(m_x,m_y):
-                        pixels_values[row,col] = 255
+                        pixels_values[row,col] = 1
                         pygame.draw.rect(screen,'grey',ts_rect)
 
                     
@@ -91,6 +93,7 @@ while running:
 
     if guess:
         x_predict = pixels_values.reshape(-1,784)
+        
         number_is = interpret(del_model.predict(x_predict))
         number = font.render(f'{number_is}',True,'Green')
         guess = False
